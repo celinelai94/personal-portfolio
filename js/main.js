@@ -45,7 +45,10 @@ if (panel && steps.length) {
     waiting = false;
     const vh = innerHeight;
     const left = steps[0].parentElement.getBoundingClientRect().bottom - vh;
-    const line = vh * (.45 + .5 * Math.min(1, Math.max(0, 1.1 - left / vh)));
+    // 剛開始時判斷位置放高一點，第一項的照片完整露出來後才換下一項
+    const passed = 88 - steps[0].parentElement.getBoundingClientRect().top;
+    const start = .2 + .25 * Math.min(1, Math.max(0, passed / (vh * .3)));
+    const line = vh * (start + .5 * Math.min(1, Math.max(0, 1.1 - left / vh)));
     let i = steps.findIndex(li => li.getBoundingClientRect().bottom > line);
     if (i < 0) i = steps.length - 1;
     if (i !== current) show(current = i);

@@ -77,7 +77,9 @@ a { color: inherit; }
 .project-photo { position: relative; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem) 0; background: var(--sun); }
 .project-flip .project-photo { background: var(--burnt); }
 .project-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 60%; }
-.project-photo .trio img { aspect-ratio: auto; }
+.rows, .rows > div { display: grid; gap: .5rem; }
+.rows > div { grid-template-columns: var(--cols); }
+.project-photo .rows img { aspect-ratio: auto; }
 .project h3 { font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 800; line-height: 1.2; }
 .role { margin: .75rem 0 1.25rem; font-weight: 700; color: var(--burnt); }
 .project-text p + p:not(.role) { margin-top: 1rem; }
