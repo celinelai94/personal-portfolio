@@ -64,7 +64,7 @@ a { color: inherit; }
 .hero-buttons { position: absolute; right: var(--gutter); bottom: 2.25rem; justify-content: flex-end; max-width: calc((100vw - var(--pw)) / 2 - var(--gutter) - 1rem); }
 
 /* 成果 */
-.results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem clamp(1.25rem, 3vw, 3rem); padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); background: var(--burnt); color: #fff; }
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.25rem, 3vw, 3rem); padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); background: var(--burnt); color: #fff; }
 .results div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .results dd { font-size: clamp(3rem, 6.8vw, 7rem); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; }
 .results dt { margin-top: .5rem; max-width: 16em; font-weight: 500; line-height: 1.5; }
@@ -178,7 +178,7 @@ a { color: inherit; }
   .experience-head { position: static; }
   .talks figure img { height: clamp(11rem, 42vw, 24rem); }
 }
-@media (max-width: 60rem) { .results { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 40rem) { .results { grid-template-columns: 1fr; } }
 /* 手機，以及直拿的平板：名字一上一下，人在中間 */
 @media (max-width: 48rem) {
   .site-header { gap: .5rem; }
