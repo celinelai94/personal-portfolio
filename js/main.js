@@ -44,7 +44,7 @@ if (panel && steps.length) {
   const update = () => {
     waiting = false;
     const vh = innerHeight;
-    const left = panel.parentElement.getBoundingClientRect().bottom - vh;
+    const left = steps[0].parentElement.getBoundingClientRect().bottom - vh;
     const line = vh * (.45 + .5 * Math.min(1, Math.max(0, 1.1 - left / vh)));
     let i = steps.findIndex(li => li.getBoundingClientRect().bottom > line);
     if (i < 0) i = steps.length - 1;

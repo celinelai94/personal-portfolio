@@ -77,6 +77,7 @@ a { color: inherit; }
 .project-photo { position: relative; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem) 0; background: var(--sun); }
 .project-flip .project-photo { background: var(--burnt); }
 .project-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 60%; }
+.project-photo .trio img { aspect-ratio: auto; }
 .project h3 { font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 800; line-height: 1.2; }
 .role { margin: .75rem 0 1.25rem; font-weight: 700; color: var(--burnt); }
 .project-text p + p:not(.role) { margin-top: 1rem; }
@@ -121,7 +122,11 @@ a { color: inherit; }
 @media (min-width: 60.01rem) {
   .has-panel .experience-head { position: static; align-self: stretch; }
   .has-panel .trail .step-photo { display: none; }
-  .has-panel .photo-panel { --h: calc(100svh - var(--header) - 3rem); position: sticky; top: calc(var(--header) + 1.5rem); display: block; margin-top: 2rem; height: var(--h); }
+  .has-panel { row-gap: 0; }
+  .has-panel .experience-head { display: contents; }
+  .has-panel .experience-head > h2, .has-panel .experience-head > p { grid-column: 1 / -1; }
+  .has-panel .trail { margin-top: 2.5rem; }
+  .has-panel .photo-panel { --h: calc(100svh - var(--header) - 3rem); position: sticky; top: calc(var(--header) + 1.5rem); display: block; margin-top: 2.5rem; height: var(--h); }
   .photo-panel .step-photo { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .25s; }
   .photo-panel .step-photo.on { opacity: 1; visibility: visible; }
   .photo-panel .step-photo > :first-child { width: min(100%, calc((var(--h) - 4rem) * var(--r))); }
