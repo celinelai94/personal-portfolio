@@ -123,6 +123,8 @@ a { color: inherit; }
 .trio img:first-child { grid-column: 1 / -1; }
 .step-photo .pair img, .step-photo .trio img:first-child { aspect-ratio: 3 / 2; }
 .step-photo .pair img.slide { aspect-ratio: 1179 / 652; }
+.quad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.step-photo .quad img:not(:first-child) { aspect-ratio: 1; }
 .step-photo img.slide { object-fit: contain; background: #f0efeb; }
 .step-photo figcaption { margin-top: .5rem; font-size: .9375rem; }
 @media (min-width: 60.01rem) {
@@ -137,6 +139,8 @@ a { color: inherit; }
   .photo-panel .pair, .photo-panel .trio { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
   .photo-panel .trio { grid-template-rows: minmax(0, 5fr) minmax(0, 4fr); }
   .photo-panel .step-photo .pair img, .photo-panel .step-photo .trio img { height: 100%; aspect-ratio: auto; }
+  .photo-panel .quad { grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .photo-panel .step-photo .quad img:not(:first-child) { aspect-ratio: auto; }
   .has-panel .current h3 { color: var(--burnt); }
 }
 
