@@ -114,6 +114,10 @@ a { color: inherit; }
 .reels { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 .reels a { display: block; min-height: 0; }
 .step-photo .reels img { height: 100%; aspect-ratio: 4 / 5; }
+.with-fair { gap: .5rem; }
+.fair { position: relative; grid-row: span 2; }
+.step-photo .with-fair img { aspect-ratio: 1; object-position: 50% 10%; }
+.step-photo .with-fair .fair img { position: absolute; inset: 0; object-position: 62% 50%; }
 .pair, .trio { display: grid; gap: .5rem; }
 .trio { grid-template-columns: 1fr 1fr; }
 .trio img:first-child { grid-column: 1 / -1; }
@@ -128,6 +132,8 @@ a { color: inherit; }
   .photo-panel .step-photo.on { opacity: 1; visibility: visible; }
   .photo-panel img { flex: 1; min-height: 0; aspect-ratio: auto; }
   .photo-panel .reels { min-height: 0; }
+  .photo-panel .with-fair { flex: 1; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .photo-panel .step-photo .with-fair img { aspect-ratio: auto; }
   .photo-panel .pair, .photo-panel .trio { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
   .photo-panel .trio { grid-template-rows: minmax(0, 5fr) minmax(0, 4fr); }
   .photo-panel .step-photo .pair img, .photo-panel .step-photo .trio img { height: 100%; aspect-ratio: auto; }
