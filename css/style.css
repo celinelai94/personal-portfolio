@@ -29,8 +29,8 @@ a { color: inherit; }
 
 /* 頁首 */
 .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.75rem; min-height: var(--header); padding: 0 var(--gutter); background: var(--sun); }
-.brand { margin-right: auto; font-weight: 800; font-size: 1.25rem; text-decoration: none; }
-.nav { display: flex; gap: 1.75rem; }
+.brand { margin-right: auto; white-space: nowrap; font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+.nav { display: flex; gap: clamp(.875rem, 2vw, 1.75rem); white-space: nowrap; }
 .nav a { padding: .5rem 0; font-weight: 500; text-decoration: none; border-bottom: 3px solid transparent; }
 .nav a:hover { border-color: var(--burnt); }
 .lang { display: flex; }
@@ -93,6 +93,8 @@ a { color: inherit; }
 .small-project p { max-width: 34rem; }
 .dishes { margin-bottom: auto; padding-bottom: 1.5rem; color: var(--burnt); font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 900; line-height: 1.35; }
 
+.more-work { margin-top: 1.5rem; }
+
 /* 座右銘 */
 .motto { padding: var(--space) var(--gutter); background: var(--burnt); color: #fff; }
 .motto p { font-size: clamp(1.625rem, 6.4vw, 6rem); font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
@@ -100,6 +102,7 @@ a { color: inherit; }
 /* 經歷 */
 .experience { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); padding: var(--space) var(--gutter); }
 .experience-head { position: sticky; top: calc(var(--header) + 2rem); align-self: start; }
+.experience-head h2 { font-size: clamp(2.75rem, 6.2vw, 6rem); }
 .experience-head > p { margin-top: 1rem; }
 .photo-panel { display: none; }
 .trail { padding: 0; list-style: none; }
@@ -121,11 +124,14 @@ a { color: inherit; }
 
 /* 分享 */
 .talks { padding: var(--space) var(--gutter); background: var(--sun); }
+.talks-lead { margin-top: 1rem; }
+.kind { display: block; font-weight: 700; color: var(--burnt); }
+.talks figcaption .kind { color: #8F2D00; }
 .article { display: block; margin-top: 2.5rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--cream); text-decoration: none; }
 .article-title { display: block; max-width: 24em; margin-bottom: .75rem; font-size: clamp(1.375rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.4; }
 .article:hover .article-title { text-decoration: underline; text-decoration-color: var(--burnt); text-decoration-thickness: 4px; text-underline-offset: 6px; }
-.talk-grid { display: grid; grid-template-columns: 16fr 9fr 16fr; gap: 1.25rem; margin-top: 2.5rem; }
-.talks figure img { width: 100%; height: clamp(14rem, 25vw, 26rem); object-fit: cover; }
+.talk-grid { display: grid; grid-template-columns: 16fr 9fr; gap: 1.25rem; margin-top: 2.5rem; }
+.talks figure img { width: 100%; height: clamp(14rem, 36vw, 34rem); object-fit: cover; }
 .talks figcaption { margin-top: .625rem; font-weight: 500; line-height: 1.5; }
 .talks figcaption a { text-decoration-color: var(--burnt); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .talks figcaption a:hover { color: #8F2D00; }
@@ -151,11 +157,11 @@ a { color: inherit; }
 
 /* 平板 */
 @media (max-width: 60rem) {
+  .site-header { gap: 1rem; }
+  .nav { gap: .75rem; font-size: .9375rem; }
   .experience { grid-template-columns: minmax(0, 1fr); }
   .experience-head { position: static; }
-  .talk-grid { grid-template-columns: 16fr 9fr; }
   .talks figure img { height: clamp(11rem, 42vw, 24rem); }
-  .talk-grid figure:nth-child(3) { grid-column: 1 / -1; }
 }
 @media (max-width: 60rem) { .results { grid-template-columns: 1fr 1fr; } }
 /* 手機，以及直拿的平板：名字一上一下，人在中間 */
