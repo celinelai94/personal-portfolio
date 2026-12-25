@@ -108,38 +108,23 @@ a { color: inherit; }
 .trail li:last-child { border-bottom: 2px solid var(--cocoa); }
 .trail h3 { margin: .125rem 0 .5rem; font-size: clamp(1.375rem, 2vw, 1.75rem); }
 .when { font-weight: 700; color: var(--burnt); }
+/* 照片都照原本的比例顯示，不裁切：--cols 是並排照片的寬度比，--r 是整組照片的寬高比 */
 .step-photo { margin-top: 1.25rem; }
-.step-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.reels { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-.reels a { display: block; min-height: 0; }
-.step-photo .reels img { height: 100%; aspect-ratio: 4 / 5; }
-.with-fair { gap: .5rem; }
-.fair { position: relative; grid-row: span 2; }
-.step-photo .with-fair img { aspect-ratio: 1; object-position: 50% 10%; }
-.step-photo .with-fair .fair img { position: absolute; inset: 0; object-position: 62% 50%; }
-.pair, .trio { display: grid; gap: .5rem; }
-.trio { grid-template-columns: 1fr 1fr; }
+.step-photo img { display: block; width: 100%; height: auto; }
+.pair, .trio, .reels { display: grid; gap: .5rem; }
+.trio, .reels { grid-template-columns: var(--cols); }
 .trio img:first-child { grid-column: 1 / -1; }
-.step-photo .pair img, .step-photo .trio img:first-child { aspect-ratio: 3 / 2; }
-.step-photo .pair img.slide { aspect-ratio: 1179 / 652; }
-.quad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.step-photo .quad img:not(:first-child) { aspect-ratio: 1; }
-.step-photo img.slide { object-fit: contain; background: #f0efeb; }
+.reels a { display: block; }
+.fair { position: relative; grid-row: span 2; }
+.step-photo .fair img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 .step-photo figcaption { margin-top: .5rem; font-size: .9375rem; }
 @media (min-width: 60.01rem) {
+  .has-panel .experience-head { position: static; align-self: stretch; }
   .has-panel .trail .step-photo { display: none; }
-  .has-panel .photo-panel { position: relative; display: block; margin-top: 2rem; height: min(34rem, calc(100svh - 21rem)); min-height: 16rem; }
-  .photo-panel .step-photo { position: absolute; inset: 0; display: flex; flex-direction: column; margin: 0; opacity: 0; visibility: hidden; transition: opacity .25s; }
+  .has-panel .photo-panel { --h: calc(100svh - var(--header) - 3rem); position: sticky; top: calc(var(--header) + 1.5rem); display: block; margin-top: 2rem; height: var(--h); }
+  .photo-panel .step-photo { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .25s; }
   .photo-panel .step-photo.on { opacity: 1; visibility: visible; }
-  .photo-panel img { flex: 1; min-height: 0; aspect-ratio: auto; }
-  .photo-panel .reels { min-height: 0; }
-  .photo-panel .with-fair { flex: 1; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
-  .photo-panel .step-photo .with-fair img { aspect-ratio: auto; }
-  .photo-panel .pair, .photo-panel .trio { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
-  .photo-panel .trio { grid-template-rows: minmax(0, 5fr) minmax(0, 4fr); }
-  .photo-panel .step-photo .pair img, .photo-panel .step-photo .trio img { height: 100%; aspect-ratio: auto; }
-  .photo-panel .quad { grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr); }
-  .photo-panel .step-photo .quad img:not(:first-child) { aspect-ratio: auto; }
+  .photo-panel .step-photo > :first-child { width: min(100%, calc((var(--h) - 4rem) * var(--r))); }
   .has-panel .current h3 { color: var(--burnt); }
 }
 
