@@ -115,6 +115,10 @@ a { color: inherit; }
 .reels { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 .reels a { display: block; min-height: 0; }
 .step-photo .reels img { height: 100%; aspect-ratio: 4 / 5; }
+.pair, .trio { display: grid; gap: .5rem; }
+.trio { grid-template-columns: 1fr 1fr; }
+.trio img:first-child { grid-column: 1 / -1; }
+.step-photo .pair img, .step-photo .trio img:first-child { aspect-ratio: 3 / 2; }
 .step-photo figcaption { margin-top: .5rem; font-size: .9375rem; }
 @media (min-width: 60.01rem) {
   .has-panel .trail .step-photo { display: none; }
@@ -123,6 +127,9 @@ a { color: inherit; }
   .photo-panel .step-photo.on { opacity: 1; visibility: visible; }
   .photo-panel img { flex: 1; min-height: 0; aspect-ratio: auto; }
   .photo-panel .reels { min-height: 0; }
+  .photo-panel .pair, .photo-panel .trio { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .photo-panel .trio { grid-template-rows: minmax(0, 5fr) minmax(0, 4fr); }
+  .photo-panel .step-photo .pair img, .photo-panel .step-photo .trio img { height: 100%; aspect-ratio: auto; }
   .has-panel .current h3 { color: var(--burnt); }
 }
 
@@ -134,8 +141,12 @@ a { color: inherit; }
 .article { display: block; margin-top: 2.5rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--cream); text-decoration: none; }
 .article-title { display: block; max-width: 24em; margin-bottom: .75rem; font-size: clamp(1.375rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.4; }
 .article:hover .article-title { text-decoration: underline; text-decoration-color: var(--burnt); text-decoration-thickness: 4px; text-underline-offset: 6px; }
-.talk-grid { display: grid; grid-template-columns: 16fr 9fr; gap: 1.25rem; margin-top: 2.5rem; }
+.talk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
 .talks figure img { width: 100%; height: clamp(14rem, 36vw, 34rem); object-fit: cover; }
+.talk-pair { display: grid; gap: .5rem; }
+.talks .talk-pair img { height: auto; aspect-ratio: 8 / 5; }
+.talks .talk-tall img { height: auto; aspect-ratio: 4 / 5; object-position: 50% 30%; }
+@media (max-width: 40rem) { .talk-grid { grid-template-columns: 1fr; } }
 .talks figcaption { margin-top: .625rem; font-weight: 500; line-height: 1.5; }
 .talks figcaption a { text-decoration-color: var(--burnt); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .talks figcaption a:hover { color: #8F2D00; }
