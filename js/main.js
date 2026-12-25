@@ -31,7 +31,7 @@ document.addEventListener('keydown', e => {
 // 經歷照片：電腦版把照片集中到左邊，看到或滑鼠移到哪一項，就換成那一項的照片
 const panel = document.querySelector('.photo-panel');
 const steps = [...document.querySelectorAll('.trail li')].filter(li => li.querySelector('.step-photo'));
-if (panel && steps.length && 'IntersectionObserver' in window) {
+if (panel && steps.length) {
   const copies = steps.map(li => panel.appendChild(li.querySelector('.step-photo').cloneNode(true)));
   const show = i => {
     copies.forEach((c, n) => c.classList.toggle('on', n === i));
@@ -39,8 +39,19 @@ if (panel && steps.length && 'IntersectionObserver' in window) {
   };
   show(0);
   document.querySelector('.experience').classList.add('has-panel');
-  const watcher = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) show(steps.indexOf(e.target)); });
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach((li, i) => { watcher.observe(li); li.addEventListener('mouseenter', () => show(i)); });
+  // 平常看畫面中間是哪一項；快到底時照片會跟著捲走，所以判斷位置慢慢往下移，提早換照片
+  let current = 0, waiting = false;
+  const update = () => {
+    waiting = false;
+    const vh = innerHeight;
+    const left = panel.parentElement.getBoundingClientRect().bottom - vh;
+    const line = vh * (.45 + .5 * Math.min(1, Math.max(0, 1.1 - left / vh)));
+    let i = steps.findIndex(li => li.getBoundingClientRect().bottom > line);
+    if (i < 0) i = steps.length - 1;
+    if (i !== current) show(current = i);
+  };
+  const queue = () => { if (!waiting) { waiting = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  steps.forEach((li, i) => li.addEventListener('mouseenter', () => show(current = i)));
 }
