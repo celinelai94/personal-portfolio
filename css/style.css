@@ -112,6 +112,7 @@ a { color: inherit; }
 .when { font-weight: 700; color: var(--burnt); }
 .step-photo { margin-top: 1.25rem; }
 .step-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.step-photo-pair img + img { margin-top: .5rem; }
 .step-photo figcaption { margin-top: .5rem; font-size: .9375rem; }
 @media (min-width: 60.01rem) {
   .has-panel .trail .step-photo { display: none; }
@@ -119,6 +120,8 @@ a { color: inherit; }
   .photo-panel .step-photo { position: absolute; inset: 0; display: flex; flex-direction: column; margin: 0; opacity: 0; visibility: hidden; transition: opacity .25s; }
   .photo-panel .step-photo.on { opacity: 1; visibility: visible; }
   .photo-panel img { flex: 1; min-height: 0; aspect-ratio: auto; }
+  .photo-panel .step-photo-pair img { object-position: 50% 70%; }
+  .photo-panel .step-photo-pair img + img { object-position: 50% 25%; }
   .has-panel .current h3 { color: var(--burnt); }
 }
 
