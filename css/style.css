@@ -71,6 +71,7 @@ a { color: inherit; }
 
 /* 作品 */
 .work { padding: var(--space) var(--gutter); }
+.work-lead { margin-top: 1rem; }
 .project { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; margin-top: clamp(3rem, 7vw, 6rem); }
 .project-flip { grid-template-columns: 5fr 7fr; }
 .project-flip .project-photo { order: 2; }
