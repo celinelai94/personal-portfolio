@@ -122,6 +122,9 @@ a { color: inherit; }
 .path-dot.passed { fill: var(--burnt); stroke: var(--burnt); }
 .path-dot.here { fill: var(--sun); stroke: var(--burnt); }
 .when { font-weight: 700; color: var(--burnt); }
+/* 文字裡的連結：粗體加深橘色，不加底線；滑鼠移過去或用鍵盤選到時才出現底線 */
+.trail a, .photo-panel a { font-weight: 700; color: var(--burnt); text-decoration: none; }
+.trail a:hover, .trail a:focus-visible, .photo-panel a:hover, .photo-panel a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 /* 照片都照原本的比例顯示，不裁切：--cols 是並排照片的寬度比，--r 是整組照片的寬高比 */
 .step-photo { margin-top: 1.25rem; }
 .step-photo img { display: block; width: 100%; height: auto; }
@@ -161,7 +164,7 @@ a { color: inherit; }
 .talks { padding: var(--space) var(--gutter); background: var(--sun); }
 .talks-lead { margin-top: 1rem; }
 .kind { display: block; font-weight: 700; color: var(--burnt); }
-.talks figcaption .kind { color: #8F2D00; }
+.talks figcaption .kind { color: inherit; font-weight: 500; }
 .article { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: center; margin-top: 2.5rem; background: var(--cream); text-decoration: none; }
 .article-text { padding: clamp(1.5rem, 4vw, 3rem); }
 .article img { width: 100%; }
@@ -175,8 +178,8 @@ a { color: inherit; }
 .talks .talk-tall img { height: auto; aspect-ratio: 4 / 5; object-position: 50% 30%; }
 @media (max-width: 40rem) { .talk-grid { grid-template-columns: 1fr; } }
 .talks figcaption { margin-top: .625rem; font-weight: 500; line-height: 1.5; }
-.talks figcaption a { text-decoration-color: var(--burnt); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.talks figcaption a:hover { color: #8F2D00; }
+.talks figcaption a { font-weight: 700; color: #8F2D00; text-decoration: none; }
+.talks figcaption a:hover, .talks figcaption a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 
 /* 關於 */
 .about { display: grid; grid-template-columns: 1fr 1fr; }
