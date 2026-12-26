@@ -127,3 +127,38 @@ if (panel && steps.length) {
   new ResizeObserver(() => { trail.draw(); queue(); }).observe(steps[0].parentElement);
   steps.forEach((li, i) => li.addEventListener('mouseenter', () => show(current = i)));
 }
+
+// 多張照片：一次只看一張，加上左右箭頭和圓點，也可以直接用手指或觸控板左右滑
+document.querySelectorAll('.slides').forEach(slides => {
+  const count = slides.children.length;
+  const nav = document.createElement('div');
+  nav.className = 'slide-nav';
+  const button = (cls, label, html = '') => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls;
+    b.setAttribute('aria-label', label);
+    b.innerHTML = html;
+    return nav.appendChild(b);
+  };
+  let now = 0;
+  const go = i => slides.scrollTo({
+    left: Math.max(0, Math.min(count - 1, i)) * slides.clientWidth,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  });
+  const prev = button('turn', '上一張 Previous photo', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>');
+  const dots = [...slides.children].map((_, i) => button('dot', `第 ${i + 1} 張，共 ${count} 張 Photo ${i + 1} of ${count}`));
+  const next = button('turn', '下一張 Next photo', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
+  const mark = () => {
+    now = Math.round(slides.scrollLeft / (slides.clientWidth || 1));
+    dots.forEach((d, i) => i === now ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    prev.disabled = now === 0;
+    next.disabled = now === count - 1;
+  };
+  prev.addEventListener('click', () => go(now - 1));
+  next.addEventListener('click', () => go(now + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  slides.addEventListener('scroll', mark, { passive: true });
+  slides.after(nav);
+  mark();
+});

@@ -124,12 +124,21 @@ a { color: inherit; }
 /* 照片都照原本的比例顯示，不裁切：--cols 是並排照片的寬度比，--r 是整組照片的寬高比 */
 .step-photo { margin-top: 1.25rem; }
 .step-photo img { display: block; width: 100%; height: auto; }
-.pair, .trio, .reels { display: grid; gap: .5rem; }
-.trio, .reels { grid-template-columns: var(--cols); }
-.trio img:first-child { grid-column: 1 / -1; }
-.reels a { display: block; }
-.fair { position: relative; grid-row: span 2; }
-.step-photo .fair img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+/* 多張照片一次只顯示一張，左右滑、按箭頭或圓點換；底色塊固定大小，換照片時版面不會跳 */
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.mat { position: relative; aspect-ratio: var(--r); background: #FFE59A; }
+.step-photo .mat img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+.slide p { margin: .5rem 0 0; font-size: .9375rem; }
+.slide-nav { display: flex; align-items: center; gap: .25rem; margin-top: .375rem; margin-left: -.25rem; }
+.slide-nav button { display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--cocoa); cursor: pointer; }
+.slide-nav .turn { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--sun); }
+.slide-nav .turn:disabled { opacity: .35; cursor: default; }
+.slide-nav .turn svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.slide-nav .dot { width: 1.75rem; height: 2.75rem; }
+.slide-nav .dot::before { content: ""; width: .625rem; height: .625rem; border: 2px solid var(--cocoa); border-radius: 50%; }
+.slide-nav .dot[aria-current]::before { border-color: var(--burnt); background: var(--burnt); }
 .step-photo figcaption { margin-top: .5rem; font-size: .9375rem; }
 @media (min-width: 60.01rem) {
   .has-panel .experience-head { position: static; align-self: stretch; }
@@ -143,6 +152,7 @@ a { color: inherit; }
   .photo-panel .step-photo { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .25s; }
   .photo-panel .step-photo.on { opacity: 1; visibility: visible; }
   .photo-panel .step-photo > :first-child { width: min(100%, calc((var(--h) - 4rem) * var(--r))); }
+  .photo-panel .step-photo > .slides { width: min(100%, calc((var(--h) - 8rem) * var(--r))); }
   .has-panel .current h3 { color: var(--burnt); }
 }
 
