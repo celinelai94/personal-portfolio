@@ -161,7 +161,10 @@ a { color: inherit; }
 .talks-lead { margin-top: 1rem; }
 .kind { display: block; font-weight: 700; color: var(--burnt); }
 .talks figcaption .kind { color: #8F2D00; }
-.article { display: block; margin-top: 2.5rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--cream); text-decoration: none; }
+.article { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: center; margin-top: 2.5rem; background: var(--cream); text-decoration: none; }
+.article-text { padding: clamp(1.5rem, 4vw, 3rem); }
+.article img { width: 100%; }
+@media (max-width: 48rem) { .article { grid-template-columns: 1fr; } }
 .article-title { display: block; max-width: 24em; margin-bottom: .75rem; font-size: clamp(1.375rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.4; }
 .article:hover .article-title { text-decoration: underline; text-decoration-color: var(--burnt); text-decoration-thickness: 4px; text-underline-offset: 6px; }
 .talk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
