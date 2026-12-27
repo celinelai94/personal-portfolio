@@ -67,6 +67,8 @@ a { color: inherit; }
 .hero-name span:first-child { justify-self: end; }
 .hero-line { position: absolute; left: var(--gutter); bottom: 2.25rem; width: calc((100vw - var(--pw)) / 2 - var(--gutter) - 1.5rem); max-width: 23rem; font-weight: 500; }
 .hero-buttons { position: absolute; right: var(--gutter); bottom: 2.25rem; justify-content: flex-end; max-width: calc((100vw - var(--pw)) / 2 - var(--gutter) - 1rem); }
+/* 平板：照片旁邊的空間窄，自介字小一點，才不會疊到名字 */
+@media (min-width: 48.01rem) and (max-width: 60rem) { .hero-line { bottom: 1.5rem; font-size: .9375rem; line-height: 1.5; } }
 
 /* 成果 */
 .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.25rem, 3vw, 3rem); padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); background: var(--burnt); color: #fff; }
