@@ -28,6 +28,23 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('open')) { toggleMenu(false); menuButton.focus(); }
 });
 
+// 選單標出現在看到哪一區
+const navLinks = [...nav.querySelectorAll('a')];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+let navWaiting = false;
+function markNav() {
+  navWaiting = false;
+  let now = -1;
+  sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) now = i; });
+  // 捲到最底時一定是最後一區
+  if (scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 2) now = sections.length - 1;
+  navLinks.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+const queueNav = () => { if (!navWaiting) { navWaiting = true; requestAnimationFrame(markNav); } };
+addEventListener('scroll', queueNav, { passive: true });
+addEventListener('resize', queueNav);
+markNav();
+
 // 經歷旁邊的山徑：量出每一項的位置，畫一條彎彎的路把點連起來，往下捲時走過的部分會變色
 function drawTrail(items) {
   const list = items[0].parentElement;
