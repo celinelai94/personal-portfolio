@@ -29,7 +29,8 @@ a { color: inherit; }
 
 /* 頁首 */
 .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.75rem; min-height: var(--header); padding: 0 var(--gutter); background: var(--sun); }
-.brand { margin-right: auto; white-space: nowrap; font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; margin-right: auto; white-space: nowrap; font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+.brand svg { flex: none; width: 2.375rem; height: 2.375rem; }
 .nav { display: flex; gap: clamp(.875rem, 2vw, 1.75rem); white-space: nowrap; }
 .nav a { padding: .5rem 0; font-weight: 500; text-decoration: none; border-bottom: 3px solid transparent; }
 .nav a:hover, .nav a[aria-current] { border-color: var(--burnt); }
@@ -216,8 +217,10 @@ a { color: inherit; }
 
 /* 平板 */
 @media (max-width: 60rem) {
-  .site-header { gap: 1rem; }
-  .nav { gap: .75rem; font-size: .9375rem; }
+  .site-header { gap: .75rem; }
+  .brand { gap: .5rem; font-size: 1.125rem; }
+  .brand svg { width: 2rem; height: 2rem; }
+  .nav { gap: .625rem; font-size: .9375rem; }
   .experience { grid-template-columns: minmax(0, 1fr); }
   .experience-head { position: static; }
   .talks figure img { height: clamp(11rem, 42vw, 24rem); }
