@@ -28,14 +28,17 @@ a { color: inherit; }
 .skip:focus { top: 1rem; }
 
 /* 頁首 */
-.site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.75rem; min-height: var(--header); padding: 0 var(--gutter); background: var(--sun); }
-.brand { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: auto; white-space: nowrap; font-weight: 800; font-size: 1.625rem; letter-spacing: -.03em; text-decoration: none; }
+.site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.25rem; min-height: var(--header); padding: 0 var(--gutter); background: var(--sun); }
+.brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; margin-right: auto; white-space: nowrap; font-weight: 800; font-size: 1.375rem; letter-spacing: -.02em; text-decoration: none; }
+.brand svg { flex: none; width: 2.375rem; height: 2.375rem; }
 .nav { display: flex; gap: clamp(.875rem, 2vw, 1.75rem); white-space: nowrap; }
 .nav a { padding: .5rem 0; font-weight: 500; text-decoration: none; border-block: 3px solid transparent; }
 .nav a:hover, .nav a[aria-current] { border-bottom-color: var(--burnt); }
 .nav a[href="#contact"] { font-weight: 700; color: #8F2D00; }
-.lang { display: flex; }
-.lang button { min-width: 2.75rem; min-height: 2.75rem; border: 0; background: none; color: inherit; font: 500 .9375rem var(--latin); cursor: pointer; }
+/* 地球圖示加直線，和左邊的目錄分開 */
+.lang { display: flex; align-items: center; padding-left: 1rem; background: linear-gradient(var(--cocoa), var(--cocoa)) 0 50% / 2px 1.5rem no-repeat; }
+.lang svg { flex: none; width: 1.25rem; height: 1.25rem; margin-right: .125rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.lang button { min-width: 2.5rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: 500 .9375rem var(--latin); cursor: pointer; }
 .lang [aria-pressed="true"] { font-weight: 800; text-decoration: underline; text-decoration-color: var(--burnt); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .menu-button { display: none; }
 
@@ -213,17 +216,21 @@ a { color: inherit; }
 /* 平板 */
 @media (max-width: 60rem) {
   .site-header { gap: .75rem; }
-  .brand { font-size: 1.375rem; }
+  .brand { gap: .5rem; font-size: 1.125rem; }
+  .brand svg { width: 2rem; height: 2rem; }
+  .lang { padding-left: .625rem; }
+  .lang button { min-width: 2rem; }
   .nav { gap: .625rem; font-size: .9375rem; }
   .experience { grid-template-columns: minmax(0, 1fr); }
   .experience-head { position: static; }
   .talks figure img { height: clamp(11rem, 42vw, 24rem); }
 }
+@media (min-width: 48.01rem) and (max-width: 54rem) { .nav { gap: .5rem; font-size: .875rem; } }
 @media (max-width: 40rem) { .results { grid-template-columns: 1fr; } }
 /* 手機，以及直拿的平板：名字一上一下，人在中間 */
 @media (max-width: 48rem) {
   .site-header { gap: .5rem; }
-  .menu-button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; border: 0; background: none; color: inherit; font: 700 1rem var(--latin); cursor: pointer; }
+  .menu-button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .375rem; border: 0; background: none; color: inherit; font: 700 1rem var(--latin); cursor: pointer; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: .5rem var(--gutter) 1.5rem; background: var(--sun); border-bottom: 4px solid var(--burnt); }
   .nav.open { display: flex; }
   .nav a { padding: .75rem 0; font-size: 1.25rem; }
